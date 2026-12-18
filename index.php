@@ -216,7 +216,7 @@ $isAdmin = !empty($_SESSION['is_admin']);
         </div>
     </div>
 
-    <!-- Header & Navigation (เพิ่มปุ่มแอดมินชัดเจนตรงนี้) -->
+    <!-- Header & Navigation -->
     <header class="bg-white shadow-md sticky <?= $isAdmin ? 'top-9' : 'top-0' ?> z-50">
         <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
             <a href="#" class="flex items-center space-x-3">
@@ -229,13 +229,13 @@ $isAdmin = !empty($_SESSION['is_admin']);
                 </div>
             </a>
 
-            <!-- Desktop Menu -->
+            <!-- Desktop Menu (เพิ่มคลาส desktop-nav-link และ border-b-2 ให้เส้นใต้เลื่อนตาม) -->
             <nav class="hidden lg:flex items-center space-x-5 text-sm font-medium text-slate-700">
-                <a href="#" class="text-nrblue font-semibold border-b-2 border-nrblue pb-1">หน้าแรก</a>
-                <a href="#executive" class="hover:text-nrblue transition">ผู้บริหาร</a>
-                <a href="#departments" class="hover:text-nrblue transition">แผนกวิชา</a>
-                <a href="#systems" class="hover:text-nrblue transition">ระบบสารสนเทศ</a>
-                <a href="#news" class="hover:text-nrblue transition">ข่าวประชาสัมพันธ์</a>
+                <a href="#" class="desktop-nav-link text-nrblue font-semibold border-b-2 border-nrblue pb-1 transition">หน้าแรก</a>
+                <a href="#executive" class="desktop-nav-link hover:text-nrblue border-b-2 border-transparent pb-1 transition">ผู้บริหาร</a>
+                <a href="#departments" class="desktop-nav-link hover:text-nrblue border-b-2 border-transparent pb-1 transition">แผนกวิชา</a>
+                <a href="#systems" class="desktop-nav-link hover:text-nrblue border-b-2 border-transparent pb-1 transition">ระบบสารสนเทศ</a>
+                <a href="#news" class="desktop-nav-link hover:text-nrblue border-b-2 border-transparent pb-1 transition">ข่าวประชาสัมพันธ์</a>
                 <a href="#contact" class="bg-nrblue text-white px-4 py-2 rounded-xl hover:bg-nrblue-light transition shadow-sm">
                     ติดต่อวิทยาลัย
                 </a>
@@ -740,15 +740,44 @@ $isAdmin = !empty($_SESSION['is_admin']);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            // 1. จัดการเส้นใต้เมนู Desktop เวลาคลิก
+            const desktopLinks = document.querySelectorAll('.desktop-nav-link');
+            desktopLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    desktopLinks.forEach(item => {
+                        item.classList.remove('text-nrblue', 'font-semibold', 'border-nrblue');
+                        item.classList.add('border-transparent');
+                    });
+                    this.classList.remove('border-transparent');
+                    this.classList.add('text-nrblue', 'font-semibold', 'border-nrblue');
+                });
+            });
+
+            // 2. จัดการเมนูมือถือ และย้ายแถบสีฟ้าเวลาคลิก
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
             const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
             if (mobileBtn && mobileMenu) {
                 mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-                mobileLinks.forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        if (!this.classList.contains('bg-nrblue')) {
+                            mobileLinks.forEach(item => {
+                                if (!item.classList.contains('bg-nrblue')) {
+                                    item.classList.remove('bg-blue-50', 'text-nrblue', 'font-semibold');
+                                    item.classList.add('text-slate-700');
+                                }
+                            });
+                            this.classList.remove('text-slate-700');
+                            this.classList.add('bg-blue-50', 'text-nrblue', 'font-semibold');
+                        }
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
             }
 
+            // 3. จัดการตัวกรองแผนกวิชา
             const filterButtons = document.querySelectorAll('.filter-btn');
             const deptCards = document.querySelectorAll('.dept-card');
 

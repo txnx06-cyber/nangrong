@@ -1,0 +1,7 @@
+# Ignore uploaded runtime files while keeping the uploads directory
+uploads/*
+!uploads/.gitkeep
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
