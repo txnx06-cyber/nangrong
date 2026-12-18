@@ -1,45 +1,29 @@
-
 <!DOCTYPE html>
 <html lang="th" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>วิทยาลัยเทคนิคนางรอง | Nangrong Technical College</title>
-    <!-- Google Fonts: Prompt สำหรับภาษาไทยที่ทันสมัยและอ่านง่าย -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Prompt', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Prompt', 'sans-serif'] },
                     colors: {
-                        nrblue: {
-                            DEFAULT: '#0F2B5C',
-                            light: '#1E4287',
-                            dark: '#091A3A',
-                        },
-                        nrgold: {
-                            DEFAULT: '#F59E0B',
-                            hover: '#D97706',
-                        }
+                        nrblue: { DEFAULT: '#0F2B5C', light: '#1E4287', dark: '#091A3A' },
+                        nrgold: { DEFAULT: '#F59E0B', hover: '#D97706' }
                     }
                 }
             }
         }
     </script>
     <style>
-        body {
-            font-family: 'Prompt', sans-serif;
-            background-color: #F8FAFC;
-        }
+        body { font-family: 'Prompt', sans-serif; background-color: #F8FAFC; }
         .hero-pattern {
             background-color: #0F2B5C;
             background-image: radial-gradient(circle at 85% 20%, rgba(30, 66, 135, 0.92) 0%, rgba(15, 43, 92, 0.98) 65%);
@@ -48,7 +32,7 @@
 </head>
 <body class="text-slate-800 antialiased overflow-x-hidden">
 
-    <!-- Top Bar: ข้อมูลติดต่อด่วน -->
+    <!-- Top Bar -->
     <div class="bg-nrblue-dark text-white text-xs py-2 border-b border-blue-900/50">
         <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
             <div class="flex items-center space-x-4">
@@ -66,13 +50,12 @@
         </div>
     </div>
 
-    <!-- Header & Sticky Responsive Navigation -->
+    <!-- Header & Navigation -->
     <header class="bg-white shadow-md sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
-          
             <a href="#" class="flex items-center space-x-3">
                 <div class="w-12 h-12 rounded-full bg-white border-2 border-nrgold shadow-sm shrink-0 overflow-hidden flex items-center justify-center">
-                   <img src="GO.jfif" alt="โลโก้วิทยาลัยเทคนิคนางรอง" class="w-full h-full object-contain">
+                    <img src="GO.jfif" alt="โลโก้วิทยาลัยเทคนิคนางรอง" class="w-full h-full object-contain">
                 </div>
                 <div>
                     <h1 class="text-lg md:text-xl font-bold text-nrblue leading-tight">วิทยาลัยเทคนิคนางรอง</h1>
@@ -81,21 +64,23 @@
             </a>
 
             <!-- Desktop Menu -->
-            <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-slate-700">
-                <a href="#" class="text-nrblue font-semibold border-b-2 border-nrblue pb-1">หน้าแรก</a>
-                <a href="#executive" class="hover:text-nrblue transition">ผู้บริหาร</a>
-                <a href="#departments" class="hover:text-nrblue transition">แผนกวิชา</a>
-                <a href="#systems" class="hover:text-nrblue transition">ระบบสารสนเทศ</a>
-                <a href="#news" class="hover:text-nrblue transition">ข่าวประชาสัมพันธ์</a>
+            <nav class="hidden lg:flex items-center space-x-5 text-sm font-medium text-slate-700">
+                <a href="#" class="desktop-nav-link text-nrblue font-semibold border-b-2 border-nrblue pb-1 transition">หน้าแรก</a>
+                <a href="#executive" class="desktop-nav-link hover:text-nrblue border-b-2 border-transparent pb-1 transition">ผู้บริหาร</a>
+                <a href="#departments" class="desktop-nav-link hover:text-nrblue border-b-2 border-transparent pb-1 transition">แผนกวิชา</a>
+                <a href="#systems" class="desktop-nav-link hover:text-nrblue border-b-2 border-transparent pb-1 transition">ระบบสารสนเทศ</a>
+                <a href="#news" class="desktop-nav-link hover:text-nrblue border-b-2 border-transparent pb-1 transition">ข่าวประชาสัมพันธ์</a>
                 <a href="#contact" class="bg-nrblue text-white px-4 py-2 rounded-xl hover:bg-nrblue-light transition shadow-sm">
                     ติดต่อวิทยาลัย
                 </a>
             </nav>
 
-            <!-- Mobile Menu Toggle Button -->
-            <button id="mobile-menu-btn" aria-label="เปิดเมนูนำทาง" class="lg:hidden text-nrblue p-3 rounded-xl hover:bg-slate-100 focus:outline-none">
-                <i class="fa-solid fa-bars text-xl"></i>
-            </button>
+            <!-- Mobile Menu Toggle -->
+            <div class="flex items-center gap-2 lg:hidden">
+                <button id="mobile-menu-btn" aria-label="เปิดเมนูนำทาง" class="text-nrblue p-2.5 rounded-xl hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
         </div>
 
         <!-- Mobile Dropdown Menu -->
@@ -133,7 +118,6 @@
                 </div>
             </div>
 
-            <!-- Hero Highlight Card: ปรัชญาวิทยาลัย -->
             <div class="md:col-span-5">
                 <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-2xl border-t-4 border-nrgold">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
@@ -164,7 +148,7 @@
         </div>
     </section>
 
-    <!-- Quick Access Systems Grid (ระบบสารสนเทศ) -->
+    <!-- Quick Access Systems Grid -->
     <section id="systems" class="max-w-7xl mx-auto px-4 -mt-8 relative z-20">
         <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
             <div class="flex items-center justify-between mb-4">
@@ -173,8 +157,8 @@
                 </h3>
                 <span class="text-xs text-slate-400 hidden sm:inline">คลิกเพื่อเข้าสู่ระบบงาน</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                <a href="https://my.nrtech.ac.th/mis/?fbclid=IwY2xjawV_FSVleHRuA2FlbQIxMABwZG9mBWJyaWQRMGI2dGg5QXhBUHpEdFFENUhzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfmDWOfx4eeXxn4mW5BpyRrLkpPlQZBxSQqHnN7lrxuyThrKOAYZQ03vtz7tw_aem_axngvD0tIiLUoQP-uj1dQg" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-slate-200 hover:border-nrblue hover:bg-blue-50/50 transition text-center">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <a href="https://my.nrtech.ac.th/mis/" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-slate-200 hover:border-nrblue hover:bg-blue-50/50 transition text-center">
                     <div class="w-11 h-11 mx-auto mb-2.5 rounded-xl bg-nrblue text-white flex items-center justify-center group-hover:scale-110 transition">
                         <i class="fa-solid fa-database"></i>
                     </div>
@@ -209,33 +193,33 @@
         </div>
     </section>
 
-    <!-- Executive Section: ผู้อำนวยการสถานศึกษา -->
+    <!-- Executive Section -->
     <section id="executive" class="max-w-7xl mx-auto px-4 py-14">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden relative">
             <div class="grid md:grid-cols-12 items-center">
-                <!-- กรอบรูปภาพผู้อำนวยการ -->
                 <div class="md:col-span-4 bg-gradient-to-b from-nrblue to-nrblue-dark p-8 text-center text-white flex flex-col items-center justify-center h-full">
                     <div class="w-44 h-52 rounded-2xl bg-white/10 border-2 border-nrgold flex flex-col items-center justify-center mb-4 overflow-hidden shadow-lg relative">
-                        <img src="วิโรจน์.png" 
+                        <img id="director-image" src="วิโรจน์.png"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                             alt="นายวิโรจน์ ทองเรือง ผู้อำนวยการวิทยาลัยเทคนิคนางรอง" 
+                             alt="นายวิโรจน์ ทองเรือง"
                              class="w-full h-full object-cover">
                         <div class="hidden flex-col items-center justify-center p-4">
                             <i class="fa-solid fa-user-tie text-6xl text-blue-200 mb-2"></i>
-                            <span class="">พื้นที่รูปภาพผู้บริหาร</span>
+                            <span>พื้นที่รูปภาพผู้บริหาร</span>
                         </div>
                     </div>
-                    <span class="bg-nrgold text-slate-900 text-xs font-bold px-3.5 py-1 rounded-full">ผู้อำนวยการสถานศึกษา</span>
+                    <span id="director-position-badge" class="bg-nrgold text-slate-900 text-xs font-bold px-3.5 py-1 rounded-full">
+                        ผู้อำนวยการวิทยาลัยเทคนิคนางรอง
+                    </span>
                 </div>
 
-                <!-- ข้อมูลและสารจากผู้อำนวยการ -->
                 <div class="md:col-span-8 p-6 md:p-10 space-y-4">
                     <div class="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-nrblue bg-blue-50 px-3 py-1 rounded-lg">
                         ทำเนียบผู้บริหารวิทยาลัยเทคนิคนางรอง
                     </div>
-                    <h2 class="text-2xl md:text-3xl font-bold text-nrblue">นายวิโรจน์ ทองเรือง</h2>
-                    <p class="text-sm font-medium text-slate-500">ผู้อำนวยการวิทยาลัยเทคนิคนางรอง</p>
-                    <blockquote class="border-l-4 border-nrgold pl-4 py-3 text-slate-600 italic text-sm md:text-base leading-relaxed bg-slate-50 rounded-r-xl">
+                    <h2 id="director-name" class="text-2xl md:text-3xl font-bold text-nrblue">นายวิโรจน์ ทองเรือง</h2>
+                    <p id="director-position" class="text-sm font-medium text-slate-500">ผู้อำนวยการวิทยาลัยเทคนิคนางรอง</p>
+                    <blockquote id="director-quote" class="border-l-4 border-nrgold pl-4 py-3 text-slate-600 italic text-sm md:text-base leading-relaxed bg-slate-50 rounded-r-xl whitespace-pre-line">
                         "วิทยาลัยเทคนิคนางรอง มุ่งมั่นจัดการศึกษาวิชาชีพให้มีคุณภาพและมาตรฐาน ตอบสนองความต้องการของตลาดแรงงานและการพัฒนาประเทศ ควบคู่กับการปลูกฝังคุณธรรม จริยธรรม และทักษะด้านเทคโนโลยีดิจิทัล เพื่อสร้างบัณฑิตนักปฏิบัติที่พร้อมทำงานอย่างมืออาชีพ"
                     </blockquote>
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-100 text-sm">
@@ -257,194 +241,103 @@
         </div>
     </section>
 
-    <!-- Departments Section: แผนกวิชาที่เปิดสอน (12 แผนกวิชาจริง พร้อมระบบกรอง) -->
+    <!-- Departments Section -->
     <section id="departments" class="bg-white py-14 border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-4">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                 <div>
                     <span class="text-nrgold font-semibold text-sm">หลักสูตรการเรียนการสอน</span>
-                    <h2 class="text-2xl md:text-3xl font-bold text-nrblue mt-1">แผนกวิชาที่เปิดสอน (12 แผนกวิชา)</h2>
+                    <h2 class="text-2xl md:text-3xl font-bold text-nrblue mt-1">แผนกวิชาที่เปิดสอน</h2>
                 </div>
-                <!-- Filter Buttons -->
                 <div class="flex flex-wrap gap-2" id="dept-filters">
                     <button type="button" data-filter="all" class="filter-btn bg-nrblue text-white px-4 py-2 rounded-full text-xs md:text-sm font-medium transition shadow-sm">
-                        ทั้งหมด (12)
+                        ทั้งหมด (11)
                     </button>
                     <button type="button" data-filter="industry" class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-full text-xs md:text-sm font-medium transition">
                         ช่างอุตสาหกรรม (6)
                     </button>
                     <button type="button" data-filter="business" class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-full text-xs md:text-sm font-medium transition">
-                        พาณิชยกรรมและดิจิทัล (4)
+                        พาณิชยกรรมและดิจิทัล (3)
                     </button>
                     <button type="button" data-filter="home" class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-full text-xs md:text-sm font-medium transition">
-                        คหกรรม (2)
+                        คหกรรมและสามัญ (2)
                     </button>
                 </div>
             </div>
 
-            <a href="https://www.facebook.com/Mechanicnangrong?locale=th_TH" >
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" id="dept-grid">
-                <!-- 1. ช่างยนต์ -->
-                <div class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50" data-category="industry">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-car"></i>
-                    </div>
+                <a href="https://www.facebook.com/Mechanicnangrong?locale=th_TH" target="_blank" rel="noopener noreferrer" class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50 block" data-category="industry">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3"><i class="fa-solid fa-car"></i></div>
                     <h3 class="font-bold text-nrblue text-base">แผนกวิชาช่างยนต์</h3>
                     <p class="text-xs text-slate-500 mt-1">เปิดสอนระดับ ปวช. และ ปวส. (เทคนิคเครื่องกล)</p>
-                </div>
-            </a>
-                <a href="https://www.facebook.com/profile.php?id=100069740687720&locale=th_TH" >
-                <div class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50" data-category="industry">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-gears"></i>
-                    </div>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=100069740687720&locale=th_TH" target="_blank" rel="noopener noreferrer" class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50 block" data-category="industry">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3"><i class="fa-solid fa-gears"></i></div>
                     <h3 class="font-bold text-nrblue text-base">แผนกวิชาช่างกลโรงงาน</h3>
                     <p class="text-xs text-slate-500 mt-1">เปิดสอนระดับ ปวช. และ ปวส. (เทคนิคการผลิต)</p>
-                </div>
                 </a>
-                <a href="https://www.facebook.com/profile.php?id=100069740687720&locale=th_TH" >
-                <div class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50" data-category="industry">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-fire-flame-curved"></i>
-                    </div>
+                <a href="https://www.facebook.com/profile.php?id=100069740687720&locale=th_TH" target="_blank" rel="noopener noreferrer" class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50 block" data-category="industry">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3"><i class="fa-solid fa-fire-flame-curved"></i></div>
                     <h3 class="font-bold text-nrblue text-base">แผนกวิชาช่างเชื่อมโลหะ</h3>
                     <p class="text-xs text-slate-500 mt-1">เปิดสอนระดับ ปวช. และ ปวส. (เทคนิคโลหะ)</p>
-                </div>
                 </a>
-                <a href="https://www.facebook.com/profile.php?id=100066555535131&locale=th_TH" >
-                <div class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50" data-category="industry">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
+                <a href="https://www.facebook.com/profile.php?id=100066555535131&locale=th_TH" target="_blank" rel="noopener noreferrer" class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50 block" data-category="industry">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3"><i class="fa-solid fa-bolt"></i></div>
                     <h3 class="font-bold text-nrblue text-base">แผนกวิชาช่างไฟฟ้ากำลัง</h3>
                     <p class="text-xs text-slate-500 mt-1">เปิดสอนระดับ ปวช. และ ปวส. (ไฟฟ้า)</p>
-                </div>
                 </a>
-                <a href="https://sites.google.com/view/electronics-department-nrtech?pli=1&authuser=0" >
-                <div class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50" data-category="industry">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-microchip"></i>
-                    </div>
+                <a href="https://sites.google.com/view/electronics-department-nrtech?pli=1&authuser=0" target="_blank" rel="noopener noreferrer" class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50 block" data-category="industry">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3"><i class="fa-solid fa-microchip"></i></div>
                     <h3 class="font-bold text-nrblue text-base">แผนกวิชาช่างอิเล็กทรอนิกส์</h3>
                     <p class="text-xs text-slate-500 mt-1">เปิดสอนระดับ ปวช. และ ปวส. (อิเล็กทรอนิกส์)</p>
-                </div>
                 </a>
-                <a href="https://www.facebook.com/ph.nk.wicha.yotha.wth.thekhnikh.nangrxng?locale=th_TH" >
-                <div class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50" data-category="industry">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-trowel-bricks"></i>
-                    </div>
+                <a href="https://www.facebook.com/ph.nk.wicha.yotha.wth.thekhnikh.nangrxng?locale=th_TH" target="_blank" rel="noopener noreferrer" class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50 block" data-category="industry">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3"><i class="fa-solid fa-trowel-bricks"></i></div>
                     <h3 class="font-bold text-nrblue text-base">แผนกวิชาช่างโยธา</h3>
                     <p class="text-xs text-slate-500 mt-1">เปิดสอนระดับ ปวช. และ ปวส. (โยธา/ก่อสร้าง)</p>
-                </div>
                 </a>
-                
-                <a href="https://www.facebook.com/profile.php?id=100051225525842&locale=th_TH" >
-                <div class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50" data-category="business">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-calculator"></i>
-                    </div>
+                <a href="https://www.facebook.com/profile.php?id=100051225525842&locale=th_TH" target="_blank" rel="noopener noreferrer" class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50 block" data-category="business">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3"><i class="fa-solid fa-calculator"></i></div>
                     <h3 class="font-bold text-nrblue text-base">แผนกวิชาการบัญชี</h3>
                     <p class="text-xs text-slate-500 mt-1">เปิดสอนระดับ ปวช. และ ปวส. (การบัญชี)</p>
-                </div>
                 </a>
-                <a href="https://www.facebook.com/profile.php?id=61562833351492&locale=th_TH" >
-                <div class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50" data-category="business">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-chart-line"></i>
-                    </div>
+                <a href="https://www.facebook.com/profile.php?id=61562833351492&locale=th_TH" target="_blank" rel="noopener noreferrer" class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50 block" data-category="business">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3"><i class="fa-solid fa-chart-line"></i></div>
                     <h3 class="font-bold text-nrblue text-base">แผนกวิชาการตลาด</h3>
                     <p class="text-xs text-slate-500 mt-1">เปิดสอนระดับ ปวช. และ ปวส. (การตลาดสมัยใหม่)</p>
-                </div>
                 </a>
-                <a href="https://www.facebook.com/profile.php?id=61576007542343&locale=th_TH" >
-                <div class="dept-card border-2 border-nrblue/30 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-blue-50/40" data-category="business">
-                    <div class="w-10 h-10 rounded-xl bg-nrblue text-white flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-laptop-code"></i>
-                    </div>
+                <a href="https://www.facebook.com/profile.php?id=61576007542343&locale=th_TH" target="_blank" rel="noopener noreferrer" class="dept-card border-2 border-nrblue/30 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-blue-50/40 block" data-category="business">
+                    <div class="w-10 h-10 rounded-xl bg-nrblue text-white flex items-center justify-center mb-3"><i class="fa-solid fa-laptop-code"></i></div>
                     <h3 class="font-bold text-nrblue text-base">แผนกวิชาคอมพิวเตอร์</h3>
-                    <p class="text-xs text-slate-600 mt-1">เปิดสอนระดับ ปวช. และ ปวส. </p>
-                </div>
+                    <p class="text-xs text-slate-600 mt-1">เปิดสอนระดับ ปวช. และ ปวส.</p>
                 </a>
-                    <a href="https://www.facebook.com/hotel.nrt?locale=th_TH" >
-                <div class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50" data-category="home">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-utensils"></i>
-                    </div>
+                <a href="https://www.facebook.com/hotel.nrt?locale=th_TH" target="_blank" rel="noopener noreferrer" class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50 block" data-category="home">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3"><i class="fa-solid fa-utensils"></i></div>
                     <h3 class="font-bold text-nrblue text-base">แผนกวิชาการโรงแรม</h3>
                     <p class="text-xs text-slate-500 mt-1">เปิดสอนระดับ ปวช. และ ปวส. (คหกรรมศาสตร์)</p>
-                </div>
-                    </a>
-                    <a href="https://sites.google.com/view/relationship-department-nrtech" >
-                <div class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50" data-category="home">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-book-open"></i>
-                    </div>
-                    <h3 class="font-bold text-nrblue text-base">แผนกวิชากสามัญสัมพันธ์</h3>
-                    <p class="text-xs text-slate-500 mt-1">เปิดสอนระดับ ปวช. และ ปวส. </p>
-                </div>
-            </a>
-
+                </a>
+                <a href="https://sites.google.com/view/relationship-department-nrtech" target="_blank" rel="noopener noreferrer" class="dept-card border border-slate-200 rounded-xl p-5 hover:shadow-md hover:border-nrblue transition bg-slate-50/50 block" data-category="home">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-nrblue flex items-center justify-center mb-3"><i class="fa-solid fa-book-open"></i></div>
+                    <h3 class="font-bold text-nrblue text-base">แผนกวิชาสามัญสัมพันธ์</h3>
+                    <p class="text-xs text-slate-500 mt-1">เปิดสอนระดับ ปวช. และ ปวส.</p>
+                </a>
+            </div>
         </div>
     </section>
 
-<div class="grid md:grid-cols-3 gap-6">
-    <!-- ข่าวที่ 1 -->
-    <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-        <div class="h-48 relative overflow-hidden bg-nrblue">
-            <img src="สมัคร.png" alt="รับสมัครนักศึกษาใหม่ ระดับ ปวช. และ ปวส." class="w-full h-full object-cover hover:scale-105 transition duration-300">
-            <span class="bg-nrgold text-slate-900 text-xs font-bold px-3 py-1 rounded-full absolute top-4 left-4 shadow">รับสมัครนักเรียน</span>
-        </div>
-        <div class="p-5 flex-1 flex flex-col justify-between">
+    <!-- News Section -->
+    <section id="news" class="max-w-7xl mx-auto px-4 py-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
             <div>
-                <p class="text-xs text-slate-400 mb-2"><i class="fa-regular fa-calendar mr-1"></i>ประกาศงานทะเบียน วิทยาลัยเทคนิคนางรอง</p>
-                <h3 class="font-bold text-slate-800 text-base mb-2">เปิดรับสมัครนักเรียน นักศึกษา รอบโควตาและรอบทั่วไป</h3>
-                <p class="text-xs text-slate-600 leading-relaxed">สามารถยื่นใบสมัครด้วยตนเองได้ที่งานทะเบียน หรือสมัครผ่านระบบออนไลน์ของสำนักงานคณะกรรมการการอาชีวศึกษา</p>
+                <span class="text-nrgold font-semibold text-sm">อัปเดตข่าวสารและกิจกรรม</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-nrblue mt-1">ข่าวประชาสัมพันธ์วิทยาลัย</h2>
             </div>
-            <a href="https://nrtech.ac.th/" target="_blank" class="text-nrblue font-semibold text-xs mt-4 inline-flex items-center hover:text-nrgold-hover">
-                อ่านรายละเอียดเพิ่มเติม <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
-            </a>
         </div>
-    </article>
 
-    <!-- ข่าวที่ 2 -->
-    <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-        <div class="h-48 relative overflow-hidden bg-nrblue-light">
-            <img src="แข่ง.jpg" alt="การแข่งขันทักษะวิชาชีพและสิ่งประดิษฐ์คนรุ่นใหม่" class="w-full h-full object-cover hover:scale-105 transition duration-300">
-            <span class="bg-white text-nrblue text-xs font-bold px-3 py-1 rounded-full absolute top-4 left-4 shadow">กิจกรรมวิชาการ</span>
-        </div>
-        <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-                <p class="text-xs text-slate-400 mb-2"><i class="fa-regular fa-calendar mr-1"></i>ฝ่ายวิชาการ วิทยาลัยเทคนิคนางรอง</p>
-                <h3 class="font-bold text-slate-800 text-base mb-2">ตัวแทนนักเรียนนักศึกษาเข้าร่วมแข่งขันทักษะวิชาชีพระดับจังหวัด</h3>
-                <p class="text-xs text-slate-600 leading-relaxed">ส่งเสริมศักยภาพผู้เรียนด้านนวัตกรรม เทคโนโลยีดิจิทัล และทักษะงานช่างสู่ความเป็นเลิศทางวิชาชีพ</p>
-            </div>
-            <a href="https://nrtech.ac.th/" target="_blank" class="text-nrblue font-semibold text-xs mt-4 inline-flex items-center hover:text-nrgold-hover">
-                อ่านรายละเอียดเพิ่มเติม <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
-            </a>
-        </div>
-    </article>
+        <div id="news-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
 
-    <!-- ข่าวที่ 3 -->
-    <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-        <div class="h-48 relative overflow-hidden bg-slate-800">
-            <img src="ฝึก.jpg" alt="ลงนามความร่วมมือ (MOU) กับสถานประกอบการ" class="w-full h-full object-cover hover:scale-105 transition duration-300">
-            <span class="bg-sky-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full absolute top-4 left-4 shadow">ความร่วมมือทวิภาคี</span>
-        </div>
-        <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-                <p class="text-xs text-slate-400 mb-2"><i class="fa-regular fa-calendar mr-1"></i>งานอาชีวศึกษาระบบทวิภาคี</p>
-                <h3 class="font-bold text-slate-800 text-base mb-2">ขยายเครือข่ายการฝึกอาชีพและสร้างรายได้ระหว่างเรียน</h3>
-                <p class="text-xs text-slate-600 leading-relaxed">เปิดโอกาสให้นักศึกษาระดับ ปวช. และ ปวส. เข้าฝึกประสบการณ์วิชาชีพจริงในสถานประกอบการชั้นนำทั่วประเทศ</p>
-            </div>
-            <a href="https://nrtech.ac.th/" target="_blank" class="text-nrblue font-semibold text-xs mt-4 inline-flex items-center hover:text-nrgold-hover">
-                อ่านรายละเอียดเพิ่มเติม <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
-            </a>
-        </div>
-    </article>
-</div>
-
-    <!-- Footer & Contact -->
+    <!-- Footer -->
     <footer id="contact" class="bg-nrblue-dark text-white pt-12 pb-6">
         <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-8 pb-8 border-b border-blue-900">
             <div class="space-y-3">
@@ -480,49 +373,228 @@
         </div>
         <div class="max-w-7xl mx-auto px-4 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-blue-300 gap-2">
             <p>© 2026 วิทยาลัยเทคนิคนางรอง (Nangrong Technical College). สงวนลิขสิทธิ์.</p>
-            <p>พัฒนาเพื่อการศึกษา แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</p>
+            <span>พัฒนาเพื่อการศึกษา แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</span>
         </div>
     </footer>
 
-    <!-- JavaScript สำหรับเมนูมือถือและตัวกรองแผนกวิชา -->
     <script>
+        const DEFAULT_DATA = {
+            director: {
+                name: 'นายวิโรจน์ ทองเรือง',
+                position: 'ผู้อำนวยการวิทยาลัยเทคนิคนางรอง',
+                quote: 'วิทยาลัยเทคนิคนางรอง มุ่งมั่นจัดการศึกษาวิชาชีพให้มีคุณภาพและมาตรฐาน ตอบสนองความต้องการของตลาดแรงงานและการพัฒนาประเทศ ควบคู่กับการปลูกฝังคุณธรรม จริยธรรม และทักษะด้านเทคโนโลยีดิจิทัล เพื่อสร้างบัณฑิตนักปฏิบัติที่พร้อมทำงานอย่างมืออาชีพ',
+                image: 'วิโรจน์.png'
+            },
+            news: [
+                {
+                    id: 1,
+                    category: 'รับสมัครนักเรียน',
+                    badge: 'bg-nrgold text-slate-900',
+                    dept: 'ประกาศงานทะเบียน วิทยาลัยเทคนิคนางรอง',
+                    title: 'เปิดรับสมัครนักเรียน นักศึกษา รอบโควตาและรอบทั่วไป',
+                    detail: 'สามารถยื่นใบสมัครด้วยตนเองได้ที่งานทะเบียน หรือสมัครผ่านระบบออนไลน์ของสำนักงานคณะกรรมการการอาชีวศึกษา',
+                    image: 'สมัคร.png',
+                    link: 'https://nrtech.ac.th/'
+                },
+                {
+                    id: 2,
+                    category: 'กิจกรรมวิชาการ',
+                    badge: 'bg-white text-nrblue',
+                    dept: 'ฝ่ายวิชาการ วิทยาลัยเทคนิคนางรอง',
+                    title: 'ตัวแทนนักเรียนนักศึกษาเข้าร่วมแข่งขันทักษะวิชาชีพระดับจังหวัด',
+                    detail: 'ส่งเสริมศักยภาพผู้เรียนด้านนวัตกรรม เทคโนโลยีดิจิทัล และทักษะงานช่างสู่ความเป็นเลิศทางวิชาชีพ',
+                    image: 'แข่ง.jpg',
+                    link: 'https://nrtech.ac.th/'
+                },
+                {
+                    id: 3,
+                    category: 'ความร่วมมือทวิภาคี',
+                    badge: 'bg-sky-400 text-slate-900',
+                    dept: 'งานอาชีวศึกษาระบบทวิภาคี',
+                    title: 'ขยายเครือข่ายการฝึกอาชีพและสร้างรายได้ระหว่างเรียน',
+                    detail: 'เปิดโอกาสให้นักศึกษาระดับ ปวช. และ ปวส. เข้าฝึกประสบการณ์วิชาชีพจริงในสถานประกอบการชั้นนำทั่วประเทศ',
+                    image: 'ฝึก.jpg',
+                    link: 'https://nrtech.ac.th/'
+                }
+            ]
+        };
+
+        const ALLOWED_BADGE_CLASSES = new Set([
+            'bg-nrgold text-slate-900',
+            'bg-white text-nrblue',
+            'bg-sky-400 text-slate-900'
+        ]);
+
+        function sanitizeUrl(url, fallback) {
+            if (typeof url !== 'string' || !url.trim()) return fallback;
+            const trimmed = url.trim();
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) return trimmed;
+            return fallback;
+        }
+
+        function renderDirector(director) {
+            const d = director || DEFAULT_DATA.director;
+            const img = document.getElementById('director-image');
+            const nameEl = document.getElementById('director-name');
+            const posEl = document.getElementById('director-position');
+            const badgeEl = document.getElementById('director-position-badge');
+            const quoteEl = document.getElementById('director-quote');
+
+            const name = d.name || DEFAULT_DATA.director.name;
+            const position = d.position || DEFAULT_DATA.director.position;
+            const quote = d.quote || DEFAULT_DATA.director.quote;
+            const image = sanitizeUrl(d.image, DEFAULT_DATA.director.image);
+
+            if (img) {
+                img.style.display = '';
+                if (img.nextElementSibling) img.nextElementSibling.style.display = 'none';
+                img.src = image;
+                img.alt = name;
+            }
+            if (nameEl) nameEl.textContent = name;
+            if (posEl) posEl.textContent = position;
+            if (badgeEl) badgeEl.textContent = position;
+            if (quoteEl) quoteEl.textContent = `"${quote}"`;
+        }
+
+        function createNewsCard(item) {
+            const article = document.createElement('article');
+            article.className = 'bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col relative';
+
+            const mediaWrap = document.createElement('div');
+            mediaWrap.className = 'h-48 relative overflow-hidden bg-nrblue';
+
+            const img = document.createElement('img');
+            img.src = sanitizeUrl(item.image, 'สมัคร.png');
+            img.alt = item.title || 'ข่าวประชาสัมพันธ์';
+            img.className = 'w-full h-full object-cover hover:scale-105 transition duration-300';
+
+            const badge = document.createElement('span');
+            const badgeClasses = ALLOWED_BADGE_CLASSES.has(item.badge) ? item.badge : 'bg-nrgold text-slate-900';
+            badge.className = `${badgeClasses} text-xs font-bold px-3 py-1 rounded-full absolute top-4 left-4 shadow`;
+            badge.textContent = item.category || '';
+
+            mediaWrap.appendChild(img);
+            mediaWrap.appendChild(badge);
+
+            const bodyWrap = document.createElement('div');
+            bodyWrap.className = 'p-5 flex-1 flex flex-col justify-between';
+
+            const textWrap = document.createElement('div');
+
+            const deptP = document.createElement('p');
+            deptP.className = 'text-xs text-slate-400 mb-2';
+            const calIcon = document.createElement('i');
+            calIcon.className = 'fa-regular fa-calendar mr-1';
+            deptP.appendChild(calIcon);
+            deptP.appendChild(document.createTextNode(item.dept || ''));
+
+            const titleH3 = document.createElement('h3');
+            titleH3.className = 'font-bold text-slate-800 text-base mb-2';
+            titleH3.textContent = item.title || '';
+
+            const detailP = document.createElement('p');
+            detailP.className = 'text-xs text-slate-600 leading-relaxed';
+            detailP.textContent = item.detail || '';
+
+            textWrap.appendChild(deptP);
+            textWrap.appendChild(titleH3);
+            textWrap.appendChild(detailP);
+
+            const linkA = document.createElement('a');
+            linkA.href = sanitizeUrl(item.link, 'https://nrtech.ac.th/');
+            linkA.target = '_blank';
+            linkA.rel = 'noopener noreferrer';
+            linkA.className = 'text-nrblue font-semibold text-xs mt-4 inline-flex items-center hover:text-nrgold-hover';
+            linkA.appendChild(document.createTextNode('อ่านรายละเอียดเพิ่มเติม '));
+            const chevronIcon = document.createElement('i');
+            chevronIcon.className = 'fa-solid fa-chevron-right ml-1 text-[10px]';
+            linkA.appendChild(chevronIcon);
+
+            bodyWrap.appendChild(textWrap);
+            bodyWrap.appendChild(linkA);
+
+            article.appendChild(mediaWrap);
+            article.appendChild(bodyWrap);
+            return article;
+        }
+
+        function renderNews(newsList) {
+            const grid = document.getElementById('news-grid');
+            if (!grid) return;
+            grid.replaceChildren(...newsList.map(createNewsCard));
+        }
+
+        async function loadSiteData() {
+            let data = DEFAULT_DATA;
+            try {
+                const res = await fetch('data.json', { cache: 'no-store' });
+                if (res.ok) {
+                    const parsed = await res.json();
+                    if (parsed && typeof parsed === 'object') data = parsed;
+                }
+            } catch (_) {
+                // Fallback to DEFAULT_DATA when opened via file:// or offline
+            }
+            renderDirector(data.director || DEFAULT_DATA.director);
+            renderNews(Array.isArray(data.news) ? data.news : DEFAULT_DATA.news);
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
-            // จัดการเปิด-ปิดเมนูบนมือถือ
+            loadSiteData();
+
+            // 1. จัดการเส้นใต้เมนู Desktop เวลาคลิก
+            const desktopLinks = document.querySelectorAll('.desktop-nav-link');
+            desktopLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    desktopLinks.forEach(item => {
+                        item.classList.remove('text-nrblue', 'font-semibold', 'border-nrblue');
+                        item.classList.add('border-transparent');
+                    });
+                    this.classList.remove('border-transparent');
+                    this.classList.add('text-nrblue', 'font-semibold', 'border-nrblue');
+                });
+            });
+
+            // 2. จัดการเมนูมือถือ และย้ายแถบสีฟ้าเวลาคลิก
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
             const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
             if (mobileBtn && mobileMenu) {
-                mobileBtn.addEventListener('click', () => {
-                    mobileMenu.classList.toggle('hidden');
-                });
-
+                mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
                 mobileLinks.forEach(link => {
-                    link.addEventListener('click', () => {
+                    link.addEventListener('click', function() {
+                        if (!this.classList.contains('bg-nrblue')) {
+                            mobileLinks.forEach(item => {
+                                if (!item.classList.contains('bg-nrblue')) {
+                                    item.classList.remove('bg-blue-50', 'text-nrblue', 'font-semibold');
+                                    item.classList.add('text-slate-700');
+                                }
+                            });
+                            this.classList.remove('text-slate-700');
+                            this.classList.add('bg-blue-50', 'text-nrblue', 'font-semibold');
+                        }
                         mobileMenu.classList.add('hidden');
                     });
                 });
             }
 
-            // จัดการปุ่มตัวกรองแผนกวิชา
+            // 3. จัดการตัวกรองแผนกวิชา
             const filterButtons = document.querySelectorAll('.filter-btn');
             const deptCards = document.querySelectorAll('.dept-card');
 
             filterButtons.forEach(button => {
                 button.addEventListener('click', () => {
                     const category = button.getAttribute('data-filter');
-
-                    // รีเซ็ตสถานะปุ่มทั้งหมด
                     filterButtons.forEach(btn => {
                         btn.classList.remove('bg-nrblue', 'text-white', 'shadow-sm');
                         btn.classList.add('bg-slate-100', 'text-slate-700');
                     });
-
-                    // ไฮไลต์ปุ่มที่เลือก
                     button.classList.remove('bg-slate-100', 'text-slate-700');
                     button.classList.add('bg-nrblue', 'text-white', 'shadow-sm');
 
-                    // แสดง/ซ่อนการ์ดแผนกวิชาตามหมวดหมู่
                     deptCards.forEach(card => {
                         if (category === 'all' || card.getAttribute('data-category') === category) {
                             card.style.display = 'block';
